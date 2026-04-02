@@ -1,0 +1,649 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cavernícolas | Tiahui Investment Group</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    
+    <style>
+        /* ==========================================================================
+           VARIABLES & RESET
+           ========================================================================== */
+        :root {
+            --color-black: #050505;
+            --color-white: #FFFFFF;
+            --color-offwhite: #F8F8F8;
+            --color-gold: #B09139;
+            --color-gold-dark: #8C732D;
+            --color-text: #333333;
+            --color-muted: #777777;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Inter', sans-serif;
+            --radius-sm: 4px;
+            --radius-md: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-white);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        img { max-width: 100%; display: block; }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+        /* ==========================================================================
+           ANNOUNCEMENT BAR & HEADER
+           ========================================================================== */
+        .announcement-bar {
+            background-color: var(--color-black);
+            color: var(--color-gold);
+            text-align: center;
+            padding: 10px 20px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        header {
+            border-bottom: 1px solid #EAEAEA;
+            position: sticky;
+            top: 0;
+            background: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 100;
+        }
+
+        header .container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 80px;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--color-black);
+            text-decoration: none;
+            letter-spacing: -0.5px;
+        }
+        
+        .logo span { color: var(--color-gold); }
+
+        /* Etiqueta de Próximamente */
+        .badge-coming-soon {
+            background-color: rgba(176, 145, 57, 0.1);
+            color: var(--color-gold-dark);
+            padding: 4px 12px;
+            font-size: 0.7rem;
+            font-family: var(--font-body);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: 20px;
+            border: 1px solid rgba(176, 145, 57, 0.3);
+            white-space: nowrap;
+        }
+
+        .header-btn {
+            background-color: #EAEAEA;
+            color: var(--color-muted);
+            text-decoration: none;
+            padding: 12px 24px;
+            font-size: 0.9rem;
+            font-weight: 500;
+            border-radius: var(--radius-sm);
+            cursor: default;
+            transition: var(--transition);
+        }
+
+        /* ==========================================================================
+           HERO SECTION (Shopify Split Style)
+           ========================================================================== */
+        .hero {
+            padding: 80px 0;
+            background-color: var(--color-offwhite);
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-image-col {
+            position: relative;
+            display: flex;
+            justify-content: center;
+        }
+
+        /* Efecto de resplandor sutil detrás del libro */
+        .hero-image-col::before {
+            content: '';
+            position: absolute;
+            width: 300px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(176,145,57,0.15) 0%, rgba(255,255,255,0) 70%);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 0;
+        }
+
+        .book-cover {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 4px;
+            box-shadow: -15px 20px 40px rgba(0,0,0,0.15);
+            position: relative;
+            z-index: 1;
+            transition: transform 0.5s ease;
+        }
+
+        .book-cover:hover { transform: translateY(-10px) rotateY(-5deg); }
+
+        .hero-content h1 {
+            font-family: var(--font-heading);
+            font-size: 3.5rem;
+            line-height: 1.1;
+            color: var(--color-black);
+            margin-bottom: 24px;
+        }
+
+        .hero-content h1 i { color: var(--color-gold); }
+
+        .reviews-badge {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .stars { color: var(--color-gold); font-size: 1.2rem; letter-spacing: 2px; }
+        .reviews-text { font-size: 0.9rem; color: var(--color-muted); font-weight: 500; }
+
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-text);
+            margin-bottom: 32px;
+            font-weight: 300;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            justify-content: center;
+            align-items: center;
+            width: 100%;
+            max-width: 300px;
+            background-color: var(--color-black);
+            color: var(--color-white);
+            text-decoration: none;
+            padding: 18px 32px;
+            font-size: 1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            border: 1px solid var(--color-black);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--color-gold);
+            border-color: var(--color-gold);
+            color: var(--color-white);
+        }
+
+        .guarantee {
+            margin-top: 16px;
+            font-size: 0.8rem;
+            color: var(--color-muted);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        /* ==========================================================================
+           VALUE PROPS (Iconos)
+           ========================================================================== */
+        .value-props {
+            padding: 60px 0;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        .vp-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            text-align: center;
+        }
+
+        .vp-item h3 {
+            font-size: 1rem;
+            color: var(--color-black);
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .vp-item p { font-size: 0.9rem; color: var(--color-muted); }
+
+        /* ==========================================================================
+           TEASER / "LA PROBADITA" (Estilo Editorial)
+           ========================================================================== */
+        .teaser-section { padding: 100px 0; }
+
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 60px auto;
+        }
+
+        .section-header h2 {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            color: var(--color-black);
+            margin-bottom: 16px;
+        }
+
+        .section-header p { font-size: 1.1rem; color: var(--color-muted); }
+
+        .excerpt-box {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            padding: 60px;
+            border-radius: var(--radius-md);
+            position: relative;
+        }
+
+        .excerpt-quote {
+            font-family: var(--font-heading);
+            font-size: 1.8rem;
+            line-height: 1.4;
+            font-style: italic;
+            margin-bottom: 30px;
+        }
+
+        .excerpt-text {
+            font-size: 1rem;
+            color: #CCCCCC;
+            font-weight: 300;
+            margin-bottom: 20px;
+            max-width: 800px;
+        }
+
+        .excerpt-author {
+            display: block;
+            margin-top: 40px;
+            color: var(--color-gold);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-size: 0.85rem;
+        }
+
+        /* ==========================================================================
+           BENEFITS / ACCORDION STYLE
+           ========================================================================== */
+        .benefits-section {
+            padding: 100px 0;
+            background-color: var(--color-offwhite);
+        }
+
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .benefit-item {
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        .benefit-item h3 {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            color: var(--color-black);
+            margin-bottom: 10px;
+        }
+
+        .benefit-item p { color: var(--color-muted); font-size: 1rem; }
+
+        /* ==========================================================================
+           SOCIAL PROOF (Reseñas con fotos)
+           ========================================================================== */
+        .reviews-section { padding: 100px 0; }
+
+        .reviews-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .review-card {
+            background: var(--color-white);
+            border: 1px solid #EAEAEA;
+            padding: 40px 30px;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+        }
+
+        .review-card:hover {
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+            border-color: var(--color-gold);
+        }
+
+        .review-text {
+            font-size: 1rem;
+            color: var(--color-text);
+            font-style: italic;
+            margin-bottom: 24px;
+        }
+
+        .reviewer-info {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .reviewer-img {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            object-fit: cover;
+            background-color: #EEE;
+        }
+
+        .reviewer-details h4 {
+            font-size: 0.95rem;
+            color: var(--color-black);
+            margin: 0;
+        }
+
+        .reviewer-details p {
+            font-size: 0.8rem;
+            color: var(--color-muted);
+            margin: 0;
+        }
+
+        .verified-badge {
+            color: #2E8B57;
+            font-size: 0.75rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            margin-top: 4px;
+        }
+
+        /* ==========================================================================
+           BOTTOM CTA & FOOTER
+           ========================================================================== */
+        .bottom-cta {
+            background-color: var(--color-black);
+            color: var(--color-white);
+            text-align: center;
+            padding: 100px 0;
+        }
+
+        .bottom-cta h2 {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            margin-bottom: 30px;
+        }
+
+        .btn-gold {
+            background-color: var(--color-gold);
+            color: var(--color-white);
+            padding: 18px 40px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            text-decoration: none;
+            border-radius: var(--radius-sm);
+            transition: var(--transition);
+            display: inline-block;
+            cursor: pointer;
+        }
+
+        .btn-gold:hover { background-color: var(--color-gold-dark); }
+
+        footer {
+            background-color: var(--color-white);
+            padding: 40px 0;
+            text-align: center;
+            border-top: 1px solid #EAEAEA;
+        }
+
+        .footer-logo-wrapper {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 10px;
+        }
+
+        .footer-logo {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-black);
+        }
+
+        .footer-text {
+            font-size: 0.85rem;
+            color: var(--color-muted);
+        }
+
+        /* ==========================================================================
+           MEDIA QUERIES (Mobile Responsiveness)
+           ========================================================================== */
+        @media (max-width: 900px) {
+            .hero-grid, .benefits-grid { grid-template-columns: 1fr; }
+            .hero-image-col { order: -1; }
+            .vp-grid { grid-template-columns: 1fr; gap: 30px; }
+            .hero-content h1 { font-size: 2.5rem; }
+            .excerpt-box { padding: 40px 20px; }
+            .excerpt-quote { font-size: 1.4rem; }
+            .bottom-cta h2 { font-size: 2.2rem; }
+            
+            /* Ajustes móviles para la etiqueta */
+            .header-left { flex-direction: column; align-items: flex-start; gap: 4px; }
+            header .container { height: auto; padding: 15px 24px; }
+            .badge-coming-soon { font-size: 0.6rem; padding: 2px 8px; }
+            .footer-logo-wrapper { flex-direction: column; gap: 8px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="announcement-bar">
+        Próximo Lanzamiento • El libro indispensable para líderes y visionarios
+    </div>
+
+    <header>
+        <div class="container">
+            <div class="header-left">
+                <a href="#" class="logo">Cavernícolas<span>.</span></a>
+                <span class="badge-coming-soon">Próximamente en Amazon</span>
+            </div>
+            <a href="#" class="header-btn">Muy pronto</a>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="reviews-badge">
+                    <div class="stars">★★★★★</div>
+                    <span class="reviews-text">Basado en principios ancestrales</span>
+                </div>
+                <h1>Sobrevive a tu propia <i>inteligencia</i>.</h1>
+                <p class="hero-description">
+                    Una especie puede crear inteligencia artificial, algoritmos y redes globales, y seguir siendo primitiva en su manera de liderar, de consumir y de mirar al futuro. Descubre cómo transformar el instinto de supervivencia en poder para generar vida.
+                </p>
+                <a href="#" class="btn-primary">Prepárate para el lanzamiento</a>
+                <div class="guarantee">
+                    <span>⏳</span> Estará disponible mundialmente vía Amazon
+                </div>
+            </div>
+            <div class="hero-image-col">
+                <img src="assets/PORTADA.png" alt="Libro Cavernícolas" class="book-cover">
+            </div>
+        </div>
+    </section>
+
+    <section class="value-props">
+        <div class="container vp-grid">
+            <div class="vp-item">
+                <h3>Liderazgo Profundo</h3>
+                <p>Aprende a diferenciar entre la agresión que impone y la fuerza real que protege.</p>
+            </div>
+            <div class="vp-item">
+                <h3>Visión Estratégica</h3>
+                <p>Deja de apagar urgencias y comienza a construir legado a largo plazo.</p>
+            </div>
+            <div class="vp-item">
+                <h3>Dominio Interior</h3>
+                <p>Domestica la mente reactiva diseñada para la sabana y adáptala al éxito moderno.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="teaser-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>El animal que aprendió a hacer fuego</h2>
+                <p>Lee un fragmento exclusivo del interior del libro.</p>
+            </div>
+            
+            <div class="excerpt-box">
+                <p class="excerpt-quote">
+                    "La inteligencia humana no nació para construir civilizaciones sabias. Nació, primero, como herramienta de supervivencia. Antes de ser ciencia, fue alarma. Antes de ser filosofía, fue estrategia. Antes de ser ética, fue miedo organizado para seguir vivo."
+                </p>
+                <p class="excerpt-text">
+                    El cavernícola no desapareció cuando inventamos la escritura, la democracia o internet. Solo cambió de escenario. Hoy ya no vive en una cueva. Vive en la oficina, en el mercado, en las elecciones, en el consumo y en la identidad. Sigue ahí cuando reaccionas antes de pensar, cuando buscas aprobación o cuando atacas una idea porque sientes amenazada a tu tribu.
+                </p>
+                <p class="excerpt-text" style="color: var(--color-gold);">
+                    ¿Qué harás con el fuego que recibiste? ¿Lo usarás para consumir más rápido? ¿O para dar calor, dirección, visión y futuro?
+                </p>
+                <span class="excerpt-author">— Capítulo 1: El cavernícola que llevas dentro</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="benefits-section">
+        <div class="container benefits-grid">
+            <div>
+                <img src="https://images.unsplash.com/photo-1550592704-6c76defa9985?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" alt="Elegancia y lectura" style="border-radius: var(--radius-md); box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+            </div>
+            <div>
+                <div class="benefit-item">
+                    <h3>Para el Empresario Moderno</h3>
+                    <p>Entiende que el egoísmo cavernícola extrae sin regenerar. Aprende la "Inteligencia Solar": generar riqueza sin destruir el ecosistema del que dependes.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>Para el Líder Político</h3>
+                    <p>El poder sin sabiduría es destrucción. Descubre cómo gobernar no es capturar una nación, sino servirle de columna y de horizonte.</p>
+                </div>
+                <div class="benefit-item">
+                    <h3>Para el Joven Visionario</h3>
+                    <p>Rompe la prisión de las narrativas que aceptas como verdad. No se trata de negar tus impulsos, sino de entenderlos y domesticarlos para forjar tu destino.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="reviews-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Lectores Anticipados</h2>
+                <p>Lo que dicen quienes ya leyeron el manuscrito y despertaron su inteligencia solar.</p>
+            </div>
+            
+            <div class="reviews-grid">
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Te obliga a reestructurar por completo tu forma de entender la competencia. Dejé de luchar por ganar el día y comencé a construir para ganar la década."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=150&h=150&q=80" alt="Usuario" class="reviewer-img">
+                        <div class="reviewer-details">
+                            <h4>Alejandro M.</h4>
+                            <p>Director Ejecutivo</p>
+                            <span class="verified-badge">✓ Lector Beta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"La distinción entre la inteligencia reactiva y la creadora cambió mi visión política. Es un antídoto contra la superficialidad de nuestros tiempos."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=150&h=150&q=80" alt="Usuario" class="reviewer-img">
+                        <div class="reviewer-details">
+                            <h4>Isabella R.</h4>
+                            <p>Consultora Estratégica</p>
+                            <span class="verified-badge">✓ Lector Beta</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="review-card">
+                    <div class="stars">★★★★★</div>
+                    <p class="review-text">"Duro, honesto y brillante. Me hizo darme cuenta de cuántas de mis decisiones estaban basadas en el miedo a no pertenecer a la tribu."</p>
+                    <div class="reviewer-info">
+                        <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=facearea&facepad=2&w=150&h=150&q=80" alt="Usuario" class="reviewer-img">
+                        <div class="reviewer-details">
+                            <h4>Carlos V.</h4>
+                            <p>Emprendedor Tecnológico</p>
+                            <span class="verified-badge">✓ Lector Beta</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="bottom-cta">
+        <div class="container">
+            <h2>El conocimiento es el primer acto de libertad.</h2>
+            <p style="margin-bottom: 40px; font-size: 1.2rem; font-weight: 300;">La historia no recordará qué tecnologías tuvimos, sino qué hicimos con ellas.</p>
+            <a href="#" class="btn-gold">Mantente Atento al Lanzamiento</a>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-logo-wrapper">
+                <div class="footer-logo">Cavernícolas<span>.</span></div>
+                <span class="badge-coming-soon">Próximamente en Amazon</span>
+            </div>
+            <p class="footer-text">Una iniciativa de <strong>Tiahui Investment Group</strong></p>
+            <p class="footer-text" style="margin-top: 10px;">&copy; 2026 Todos los derechos reservados.</p>
+        </div>
+    </footer>
+
+</body>
+</html>
